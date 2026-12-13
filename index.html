@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Events — Bespoke Weddings, Celebrations &amp; Gatherings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container navbar">
+      <a href="#top" class="navbar__brand">
+        <span class="navbar__mark" aria-hidden="true">AE</span>
+        <span>Aurelia Events</span>
+      </a>
+
+      <button
+        type="button"
+        class="navbar__toggle"
+        id="navToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navbar__menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="navbar__links">
+          <li><a href="#top" class="is-active">Home</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#past-events">Past Events</a></li>
+          <li><a href="#estimator">Estimator</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+
+        <div class="navbar__actions">
+          <a href="#estimator" class="btn btn--ghost btn--sm">Login</a>
+          <a href="#packages" class="btn btn--primary btn--sm">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Sri Lanka &bull; Destination &amp; Local</p>
+          <h1 class="hero__title">Crafting Timeless Weddings, Celebrations &amp; Corporate Gatherings</h1>
+          <p class="hero__subtitle">
+            Aurelia Events designs thoughtful, seamless events tailored to your vision, guests, and budget—from intimate coastal vows to grand galas.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#estimator" class="btn btn--primary">Estimate Your Event</a>
+            <a href="#packages" class="btn btn--outline">Explore Packages</a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat-item">
+              <strong>150+</strong>
+              <span>Events Crafted</span>
+            </div>
+            <div class="stat-item">
+              <strong>98%</strong>
+              <span>Client Satisfaction</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Tailored Planning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero__frame hero__frame--main">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80"
+              alt="Candlelit luxury wedding reception table styling"
+              loading="eager"
+            />
+          </div>
+          <div class="hero__floating-card">
+            <span class="hero__floating-tag">Bespoke Curation</span>
+            <strong>Coastal &amp; Estate Styling</strong>
+            <p>End-to-end vendor direction, florals, lighting &amp; guest flow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Curated Tiers</p>
+          <h2>Event Packages</h2>
+          <p>Compare packages across Intimate, Classic, and Grand tiers.</p>
+        </div>
+
+        <div class="package-grid">
+          <article class="card package-card">
+            <div class="package-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
+                alt="Intimate dinner table setup with warm ambient lighting"
+                loading="lazy"
+              />
+            </div>
+            <div class="package-card__body">
+              <h3>Intimate</h3>
+              <p class="package-card__price">From LKR 450,000</p>
+              <p class="package-card__desc">
+                Ideal for small gatherings, private celebrations, and boutique corporate sessions (up to 80 guests).
+              </p>
+              <ul>
+                <li>Dedicated event coordinator</li>
+                <li>Curated floral &amp; table styling</li>
+                <li>Timeline &amp; vendor schedule</li>
+              </ul>
+              <a href="#estimator" class="btn btn--outline btn--full" data-package="Intimate">Select Intimate</a>
+            </div>
+          </article>
+
+          <article class="card package-card package-card--featured">
+            <span class="badge">Most Popular</span>
+            <div class="package-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+                alt="Classic wedding celebration decor and floral centerpiece"
+                loading="lazy"
+              />
+            </div>
+            <div class="package-card__body">
+              <h3>Classic</h3>
+              <p class="package-card__price">From LKR 950,000</p>
+              <p class="package-card__desc">
+                Balanced full-service planning for weddings, milestone parties, and conferences (up to 200 guests).
+              </p>
+              <ul>
+                <li>End-to-end planning &amp; vendor management</li>
+                <li>Custom lighting, stage &amp; decor design</li>
+                <li>On-site team on event day</li>
+              </ul>
+              <a href="#estimator" class="btn btn--primary btn--full" data-package="Classic">Select Classic</a>
+            </div>
+          </article>
+
+          <article class="card package-card">
+            <div class="package-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80"
+                alt="Grand gala venue with architectural lighting and dining"
+                loading="lazy"
+              />
+            </div>
+            <div class="package-card__body">
+              <h3>Grand</h3>
+              <p class="package-card__price">From LKR 1,850,000</p>
+              <p class="package-card__desc">
+                Comprehensive luxury production for large weddings, galas, and multi-day corporate events (200+ guests).
+              </p>
+              <ul>
+                <li>Senior producer &amp; full production crew</li>
+                <li>Bespoke architecture, sound &amp; entertainment</li>
+                <li>Guest logistics &amp; concierge support</li>
+              </ul>
+              <a href="#estimator" class="btn btn--outline btn--full" data-package="Grand">Select Grand</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Past Events Gallery Section -->
+    <section class="section section--soft" id="past-events">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Portfolio Highlights</p>
+          <h2>Past Events</h2>
+          <p>Moments crafted across Sri Lanka’s most memorable settings.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card--wide">
+            <img
+              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80"
+              alt="Galle coastal celebration tablescape"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Galle Fort</span>
+              <strong>Sunset Courtyard Reception</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+              alt="Floral ceremony arch and aisle"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Colombo</span>
+              <strong>Botanical Vows &amp; Soirée</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+              alt="Executive summit and corporate gala"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Kandy Hills</span>
+              <strong>Executive Leadership Gala</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Estimator Banner -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="estimator-banner">
+          <div>
+            <p class="section__kicker section__kicker--light">Planning Made Simple</p>
+            <h2>Ready to map out your celebration?</h2>
+            <p>
+              Tell us your preferred tier, guest count, and event date—our team will prepare a tailored proposal.
+            </p>
+            <p class="estimator-banner__selection" id="selectedPackageNote"></p>
+          </div>
+          <div class="estimator-banner__actions">
+            <a href="mailto:hello@aureliaevents.lk?subject=Event%20Inquiry%20-%20Aurelia%20Events" class="btn btn--primary">
+              Request Proposal
+            </a>
+            <a href="#top" class="btn btn--ghost-light">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer__top">
+      <div class="footer__brand-col">
+        <a href="#top" class="navbar__brand navbar__brand--footer">
+          <span class="navbar__mark" aria-hidden="true">AE</span>
+          <span>Aurelia Events</span>
+        </a>
+        <p>
+          Thoughtful event architecture, styling, and seamless coordination for weddings, private milestones, and corporate gatherings.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#packages">Event Packages</a></li>
+          <li><a href="#past-events">Past Events</a></li>
+          <li><a href="#estimator">Event Estimator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Packages</h3>
+        <ul>
+          <li><a href="#packages">Intimate (Up to 80)</a></li>
+          <li><a href="#packages">Classic (Up to 200)</a></li>
+          <li><a href="#packages">Grand (200+ Guests)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li>Colombo &bull; Galle &bull; Kandy</li>
+          <li><a href="mailto:hello@aureliaevents.lk">hello@aureliaevents.lk</a></li>
+          <li>+94 11 234 5678</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> Aurelia Events. All rights reserved.</p>
+      <p>Crafted with precision in Sri Lanka.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
