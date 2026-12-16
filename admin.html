@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console | Aurelia Events</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    body { background: #0c0c0e; color: #f5f5f7; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; margin: 0; padding: 2rem 1rem; }
+    .admin-wrap { max-width: 1150px; margin: 0 auto; }
+    .admin-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(212,175,55,0.25); padding-bottom: 1rem; }
+    .admin-header h1 { color: #d4af37; margin: 0; font-size: 1.75rem; }
+    .muted { color: #a1a1aa; font-size: 0.9rem; }
+    .btn-outline { background: transparent; color: #f5f5f7; border: 1px solid #3a3a44; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.88rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+    .stat-box { background: #16161a; border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 1.1rem; }
+    .stat-box strong { display: block; font-size: 1.6rem; color: #d4af37; }
+    .panel { background: #16161a; border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; padding: 1.5rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { text-align: left; padding: 0.85rem 0.7rem; border-bottom: 1px solid #26262e; font-size: 0.88rem; vertical-align: top; }
+    th { color: #d4af37; font-weight: 600; }
+    .badge-status { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .status-pending { background: rgba(250, 204, 21, 0.15); color: #facc15; }
+    .status-approved { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+    .status-rejected { background: rgba(248, 113, 113, 0.15); color: #f87171; }
+    .action-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .btn-approve { background: #22c55e; color: #052e16; border: none; padding: 0.4rem 0.7rem; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.78rem; }
+    .btn-reject { background: #ef4444; color: #fff; border: none; padding: 0.4rem 0.7rem; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.78rem; }
+    .btn-del { background: #27272f; color: #e4e4e7; border: 1px solid #3f3f46; padding: 0.4rem 0.65rem; border-radius: 5px; cursor: pointer; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <div>
+        <h1>Aurelia Events — Admin Console</h1>
+        <div class="muted" id="adminMeta">Verifying admin privileges...</div>
+      </div>
+      <div style="display:flex; gap:0.75rem;">
+        <a href="index.html" class="btn-outline">Home</a>
+        <button type="button" id="logoutBtn" class="btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-box"><span class="muted">Total Bookings</span><strong id="cntTotal">0</strong></div>
+      <div class="stat-box"><span class="muted">Pending</span><strong id="cntPending">0</strong></div>
+      <div class="stat-box"><span class="muted">Approved</span><strong id="cntApproved">0</strong></div>
+      <div class="stat-box"><span class="muted">Rejected</span><strong id="cntRejected">0</strong></div>
+    </div>
+
+    <section class="panel">
+      <h2 style="margin-top:0; color:#d4af37;">All Event Bookings (Real-Time)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Event &amp; Package</th>
+            <th>Date &amp; Guests</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminBookingsBody">
+          <tr><td colspan="6" class="muted">Loading bookings...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import { protectPage, logoutUser } from "./js/auth.js";
+    import {
+      collection,
+      onSnapshot,
+      doc,
+      updateDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+    protectPage("admin", (user, profile) => {
+      document.getElementById("adminMeta").textContent =
+        `Admin: ${profile.fullName || "Administrator"} (${user.email})`;
+
+      const tbody = document.getElementById("adminBookingsBody");
+
+      onSnapshot(collection(db, "bookings"), (snapshot) => {
+        const list = [];
+        snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+        const pendingCount = list.filter(x => x.status === "pending").length;
+        const approvedCount = list.filter(x => x.status === "approved").length;
+        const rejectedCount = list.filter(x => x.status === "rejected").length;
+
+        document.getElementById("cntTotal").textContent = list.length;
+        document.getElementById("cntPending").textContent = pendingCount;
+        document.getElementById("cntApproved").textContent = approvedCount;
+        document.getElementById("cntRejected").textContent = rejectedCount;
+
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="muted">No event bookings found yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list.map((b) => {
+          const st = (b.status || "pending").toLowerCase();
+          return `
+            <tr>
+              <td>
+                <strong>${b.clientName || "Client"}</strong><br/>
+                <span class="muted">${b.clientEmail || ""}</span><br/>
+                <span class="muted">${b.clientPhone || ""}</span>
+              </td>
+              <td>
+                <strong>${b.eventTitle}</strong><br/>
+                <span class="muted">Tier: ${b.packageTier}</span>
+                ${b.notes ? `<br/><span class="muted">Note: ${b.notes}</span>` : ""}
+              </td>
+              <td>
+                ${b.eventDate}<br/>
+                <span class="muted">${b.guestCount} guests</span>
+              </td>
+              <td>${b.location}</td>
+              <td><span class="badge-status status-${st}">${st}</span></td>
+              <td>
+                <div class="action-btns">
+                  <button type="button" class="btn-approve" data-action="approve" data-id="${b.id}">Approve</button>
+                  <button type="button" class="btn-reject" data-action="reject" data-id="${b.id}">Reject</button>
+                  <button type="button" class="btn-del" data-action="delete" data-id="${b.id}">Delete</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      });
+
+      tbody.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const ref = doc(db, "bookings", id);
+
+        if (action === "approve") await updateDoc(ref, { status: "approved" });
+        if (action === "reject") await updateDoc(ref, { status: "rejected" });
+        if (action === "delete") await deleteDoc(ref);
+      });
+    });
+  </script>
+</body>
+</html>

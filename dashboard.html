@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard | Aurelia Events</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    body { background: #0c0c0e; color: #f5f5f7; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; margin: 0; padding: 2rem 1rem; }
+    .dash-wrap { max-width: 1050px; margin: 0 auto; }
+    .dash-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(212,175,55,0.25); padding-bottom: 1rem; }
+    .dash-header h1 { color: #d4af37; margin: 0; font-size: 1.75rem; }
+    .dash-meta { color: #a1a1aa; font-size: 0.9rem; margin-top: 0.25rem; }
+    .dash-nav { display: flex; gap: 0.75rem; align-items: center; }
+    .btn-gold { background: #d4af37; color: #0c0c0e; border: none; padding: 0.65rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+    .btn-outline { background: transparent; color: #f5f5f7; border: 1px solid #3a3a44; padding: 0.65rem 1.1rem; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .panel { background: #16161a; border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; padding: 1.5rem; }
+    .panel h2 { color: #d4af37; margin-top: 0; font-size: 1.25rem; margin-bottom: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; color: #d4d4d8; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem; border-radius: 6px; border: 1px solid #2e2e36; background: #0c0c0e; color: #fff; box-sizing: border-box; font-family: inherit; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #d4af37; }
+    #bookingStatusMsg { margin-top: 0.75rem; font-size: 0.9rem; min-height: 1.2rem; }
+    .booking-item { background: #0c0c0e; border: 1px solid #27272f; border-radius: 8px; padding: 1rem; margin-bottom: 0.85rem; }
+    .booking-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .badge-status { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .status-pending { background: rgba(250, 204, 21, 0.15); color: #facc15; }
+    .status-approved { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+    .status-rejected { background: rgba(248, 113, 113, 0.15); color: #f87171; }
+    .muted { color: #a1a1aa; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="dash-wrap">
+    <header class="dash-header">
+      <div>
+        <h1>Client Event Dashboard</h1>
+        <div class="dash-meta" id="userInfo">Loading profile...</div>
+      </div>
+      <div class="dash-nav">
+        <a href="index.html" class="btn-outline">Home</a>
+        <button type="button" id="logoutBtn" class="btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- New Event Booking Form -->
+      <section class="panel">
+        <h2>Book an Event</h2>
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="eventTitle">Event Title</label>
+            <input type="text" id="eventTitle" required placeholder="e.g. Coastal Wedding Reception" />
+          </div>
+          <div class="form-group">
+            <label for="packageTier">Package Tier</label>
+            <select id="packageTier" required>
+              <option value="Intimate">Intimate (From LKR 450,000)</option>
+              <option value="Classic">Classic (From LKR 950,000)</option>
+              <option value="Grand">Grand (From LKR 1,850,000)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eventDate">Preferred Event Date</label>
+            <input type="date" id="eventDate" required />
+          </div>
+          <div class="form-group">
+            <label for="guestCount">Estimated Guest Count</label>
+            <input type="number" id="guestCount" min="1" required placeholder="e.g. 120" />
+          </div>
+          <div class="form-group">
+            <label for="location">Location / Venue City</label>
+            <input type="text" id="location" required placeholder="e.g. Galle / Colombo" />
+          </div>
+          <div class="form-group">
+            <label for="notes">Special Notes</label>
+            <textarea id="notes" rows="3" placeholder="Floral style, lighting preferences, etc."></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;">Submit Booking Request</button>
+          <div id="bookingStatusMsg"></div>
+        </form>
+      </section>
+
+      <!-- Real-Time User Bookings -->
+      <section class="panel">
+        <h2>My Bookings (Real-Time)</h2>
+        <div id="myBookingsList">
+          <p class="muted">Loading your bookings...</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import { protectPage, logoutUser } from "./js/auth.js";
+    import {
+      collection,
+      addDoc,
+      query,
+      where,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    // Pre-select package if passed via URL (?package=Classic)
+    const urlParams = new URLSearchParams(window.location.search);
+    const pkgParam = urlParams.get("package");
+    if (pkgParam) {
+      const tierSelect = document.getElementById("packageTier");
+      const match = Array.from(tierSelect.options).find(opt => opt.value.toLowerCase() === pkgParam.toLowerCase());
+      if (match) tierSelect.value = match.value;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+    protectPage("user", (user, profile) => {
+      document.getElementById("userInfo").textContent =
+        `Signed in as ${profile.fullName || "Client"} (${user.email}) • Role: ${profile.role}`;
+
+      const bookingForm = document.getElementById("bookingForm");
+      const msgEl = document.getElementById("bookingStatusMsg");
+
+      bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msgEl.textContent = "Submitting booking...";
+        msgEl.style.color = "#d4af37";
+
+        try {
+          await addDoc(collection(db, "bookings"), {
+            userId: user.uid,
+            clientName: profile.fullName || "Client",
+            clientEmail: user.email,
+            clientPhone: profile.phone || "",
+            eventTitle: document.getElementById("eventTitle").value.trim(),
+            packageTier: document.getElementById("packageTier").value,
+            eventDate: document.getElementById("eventDate").value,
+            guestCount: Number(document.getElementById("guestCount").value),
+            location: document.getElementById("location").value.trim(),
+            notes: document.getElementById("notes").value.trim(),
+            status: "pending",
+            createdAt: serverTimestamp()
+          });
+
+          bookingForm.reset();
+          msgEl.textContent = "Booking submitted! Status: Pending review.";
+          msgEl.style.color = "#4ade80";
+        } catch (err) {
+          msgEl.textContent = err.message;
+          msgEl.style.color = "#f87171";
+        }
+      });
+
+      // Real-time listener for current user's bookings
+      const listEl = document.getElementById("myBookingsList");
+      const q = query(collection(db, "bookings"), where("userId", "==", user.uid));
+
+      onSnapshot(q, (snapshot) => {
+        if (snapshot.empty) {
+          listEl.innerHTML = `<p class="muted">No bookings yet. Submit your first event request on the left.</p>`;
+          return;
+        }
+
+        const items = [];
+        snapshot.forEach((docSnap) => {
+          items.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+        listEl.innerHTML = items.map((b) => {
+          const st = (b.status || "pending").toLowerCase();
+          return `
+            <div class="booking-item">
+              <div class="booking-top">
+                <strong>${b.eventTitle}</strong>
+                <span class="badge-status status-${st}">${st}</span>
+              </div>
+              <div class="muted">
+                Package: <strong>${b.packageTier}</strong> &bull; Date: ${b.eventDate} &bull; Guests: ${b.guestCount}
+              </div>
+              <div class="muted" style="margin-top:0.25rem;">Location: ${b.location}</div>
+              ${b.notes ? `<div class="muted" style="margin-top:0.35rem;">Notes: ${b.notes}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      });
+    });
+  </script>
+</body>
+</html>
