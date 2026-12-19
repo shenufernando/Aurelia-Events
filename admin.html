@@ -4,39 +4,306 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Console | Aurelia Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
   <style>
-    body { background: #0c0c0e; color: #f5f5f7; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; margin: 0; padding: 2rem 1rem; }
-    .admin-wrap { max-width: 1150px; margin: 0 auto; }
-    .admin-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(212,175,55,0.25); padding-bottom: 1rem; }
-    .admin-header h1 { color: #d4af37; margin: 0; font-size: 1.75rem; }
-    .muted { color: #a1a1aa; font-size: 0.9rem; }
-    .btn-outline { background: transparent; color: #f5f5f7; border: 1px solid #3a3a44; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.88rem; }
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
-    .stat-box { background: #16161a; border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 1.1rem; }
-    .stat-box strong { display: block; font-size: 1.6rem; color: #d4af37; }
-    .panel { background: #16161a; border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; padding: 1.5rem; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 760px; }
-    th, td { text-align: left; padding: 0.85rem 0.7rem; border-bottom: 1px solid #26262e; font-size: 0.88rem; vertical-align: top; }
-    th { color: #d4af37; font-weight: 600; }
-    .badge-status { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-    .status-pending { background: rgba(250, 204, 21, 0.15); color: #facc15; }
-    .status-approved { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
-    .status-rejected { background: rgba(248, 113, 113, 0.15); color: #f87171; }
-    .action-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .btn-approve { background: #22c55e; color: #052e16; border: none; padding: 0.4rem 0.7rem; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.78rem; }
-    .btn-reject { background: #ef4444; color: #fff; border: none; padding: 0.4rem 0.7rem; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.78rem; }
-    .btn-del { background: #27272f; color: #e4e4e7; border: 1px solid #3f3f46; padding: 0.4rem 0.65rem; border-radius: 5px; cursor: pointer; font-size: 0.78rem; }
+    :root {
+      --bg: #0b0b0e;
+      --panel: rgba(20, 20, 26, 0.84);
+      --panel-solid: #141419;
+      --border: rgba(212, 175, 55, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --gold: #d4af37;
+      --gold-bright: #ebd073;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.08), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 2rem 1rem 3.5rem;
+      min-height: 100vh;
+    }
+
+    .admin-wrap { max-width: 1280px; margin: 0 auto; }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: 16px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    .brand-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .admin-header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text);
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .header-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      padding: 0.62rem 1.05rem;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b58d20);
+      color: #0b0b0e;
+      border: none;
+      padding: 0.65rem 1.15rem;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--gold);
+      margin-top: 0.35rem;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--panel-solid);
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      padding: 0.68rem 1.15rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+    }
+
+    .toolbar { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      background: rgba(12, 12, 16, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: #0e0e13;
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.58rem 0.8rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .preview-thumb {
+      width: 118px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .preview-box {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .preview-box.show { display: flex; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+
+    th, td {
+      text-align: left;
+      padding: 0.88rem 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-status, .badge-role {
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .status-pending { background: rgba(250, 204, 21, 0.16); color: #facc15; }
+    .status-approved, .role-visible { background: rgba(74, 222, 128, 0.16); color: #4ade80; }
+    .status-rejected, .role-hidden { background: rgba(248, 113, 113, 0.16); color: #f87171; }
+    .role-admin { background: rgba(212, 175, 55, 0.2); color: var(--gold-bright); }
+    .role-user { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+
+    .stars { color: var(--gold-bright); font-size: 0.95rem; letter-spacing: 0.08em; white-space: nowrap; }
+
+    .action-btns { display: flex; gap: 0.42rem; flex-wrap: wrap; }
+    .btn-approve { background: #22c55e; color: #052e16; border: none; padding: 0.42rem 0.72rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+    .btn-reject { background: #ef4444; color: #fff; border: none; padding: 0.42rem 0.72rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+    .btn-edit { background: rgba(212, 175, 55, 0.18); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.45); padding: 0.42rem 0.72rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.78rem; }
+    .btn-del { background: #23232b; color: #e4e4e7; border: 1px solid #3f3f4d; padding: 0.42rem 0.68rem; border-radius: 6px; cursor: pointer; font-size: 0.78rem; }
+
+    .status-note { margin-top: 0.65rem; font-size: 0.86rem; color: var(--gold-bright); min-height: 1.1rem; }
+    .hidden { display: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #15151b;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .modal-card h3 { margin: 0 0 1rem; color: var(--gold); font-size: 1.25rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.2rem; }
   </style>
 </head>
 <body>
   <div class="admin-wrap">
     <header class="admin-header">
       <div>
-        <h1>Aurelia Events — Admin Console</h1>
+        <div class="brand-kicker">Aurelia Events</div>
+        <h1>Executive Admin Console</h1>
         <div class="muted" id="adminMeta">Verifying admin privileges...</div>
       </div>
-      <div style="display:flex; gap:0.75rem;">
+      <div class="header-actions">
+        <button type="button" id="exportCsvBtn" class="btn-outline">Export Bookings CSV</button>
+        <a href="dashboard.html" class="btn-outline">Client View</a>
         <a href="index.html" class="btn-outline">Home</a>
         <button type="button" id="logoutBtn" class="btn-outline">Logout</button>
       </div>
@@ -46,11 +313,35 @@
       <div class="stat-box"><span class="muted">Total Bookings</span><strong id="cntTotal">0</strong></div>
       <div class="stat-box"><span class="muted">Pending</span><strong id="cntPending">0</strong></div>
       <div class="stat-box"><span class="muted">Approved</span><strong id="cntApproved">0</strong></div>
-      <div class="stat-box"><span class="muted">Rejected</span><strong id="cntRejected">0</strong></div>
+      <div class="stat-box"><span class="muted">Users</span><strong id="cntUsers">0</strong></div>
+      <div class="stat-box"><span class="muted">Packages</span><strong id="cntPackages">0</strong></div>
+      <div class="stat-box"><span class="muted">Gallery / Posts</span><strong id="cntMedia">0</strong></div>
+      <div class="stat-box"><span class="muted">Avg Rating</span><strong id="avgRating">0.0 ★</strong></div>
     </div>
 
-    <section class="panel">
-      <h2 style="margin-top:0; color:#d4af37;">All Event Bookings (Real-Time)</h2>
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" data-tab="bookings">Event Bookings</button>
+      <button type="button" class="tab-btn" data-tab="users">Users &amp; Roles</button>
+      <button type="button" class="tab-btn" data-tab="packages">Packages &amp; Pricing</button>
+      <button type="button" class="tab-btn" data-tab="gallery">Gallery Manager</button>
+      <button type="button" class="tab-btn" data-tab="posts">Dashboard Posts</button>
+      <button type="button" class="tab-btn" data-tab="reviews">Reviews &amp; Ratings</button>
+    </div>
+
+    <!-- 1. Bookings -->
+    <section class="panel" id="tab-bookings">
+      <div class="panel-head">
+        <h2>All Event Bookings (Real-Time)</h2>
+        <div class="toolbar">
+          <input type="search" id="bookingSearch" class="input-ctrl" placeholder="Search client, event, location..." />
+          <select id="bookingStatusFilter" class="select-ctrl">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
       <table>
         <thead>
           <tr>
@@ -67,6 +358,284 @@
         </tbody>
       </table>
     </section>
+
+    <!-- 2. Users -->
+    <section class="panel hidden" id="tab-users">
+      <div class="panel-head">
+        <h2>Registered Users &amp; Login Profiles</h2>
+        <div class="toolbar">
+          <input type="search" id="userSearch" class="input-ctrl" placeholder="Search name, email, phone..." />
+          <select id="userRoleFilter" class="select-ctrl">
+            <option value="all">All Roles</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>User Details</th>
+            <th>Contact</th>
+            <th>Role</th>
+            <th>UID</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminUsersBody">
+          <tr><td colspan="5" class="muted">Loading users...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Packages -->
+    <section class="panel hidden" id="tab-packages">
+      <div class="panel-head">
+        <h2>Packages &amp; Pricing Manager (Poster / Image Upload)</h2>
+      </div>
+      <form id="packageForm" class="form-grid">
+        <div class="field">
+          <label for="pkgName">Package Name</label>
+          <input type="text" id="pkgName" class="input-ctrl" placeholder="e.g. Gold Royale" required />
+        </div>
+        <div class="field">
+          <label for="pkgPrice">Price (LKR)</label>
+          <input type="number" id="pkgPrice" class="input-ctrl" min="0" step="1000" placeholder="450000" required />
+        </div>
+        <div class="field">
+          <label for="pkgGuests">Guest Limit</label>
+          <input type="number" id="pkgGuests" class="input-ctrl" min="1" placeholder="250" required />
+        </div>
+        <div class="field">
+          <label for="pkgOrder">Sort Order</label>
+          <input type="number" id="pkgOrder" class="input-ctrl" min="1" value="1" />
+        </div>
+        <div class="field full">
+          <label for="pkgFeatures">Inclusions (comma separated)</label>
+          <input type="text" id="pkgFeatures" class="input-ctrl" placeholder="Floral Decor, Catering, Photography, Coordinator" />
+        </div>
+        <div class="field full">
+          <label for="pkgFile">Package Poster / Cover Image (from Device)</label>
+          <input type="file" id="pkgFile" class="input-ctrl" accept="image/*" />
+          <div class="preview-box" id="pkgPreviewBox">
+            <img id="pkgPreviewImg" class="preview-thumb" alt="Package preview" />
+            <span class="muted" id="pkgFileName"></span>
+          </div>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-gold">Add Package</button>
+          <div id="pkgMsg" class="status-note"></div>
+        </div>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Poster</th>
+            <th>Package</th>
+            <th>Price (LKR)</th>
+            <th>Guests</th>
+            <th>Features</th>
+            <th>Visibility</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminPackagesBody">
+          <tr><td colspan="7" class="muted">Loading packages...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Gallery -->
+    <section class="panel hidden" id="tab-gallery">
+      <div class="panel-head">
+        <h2>Gallery / Portfolio Manager (File Upload)</h2>
+      </div>
+      <form id="galleryForm" class="form-grid">
+        <div class="field">
+          <label for="galTitle">Event Title</label>
+          <input type="text" id="galTitle" class="input-ctrl" placeholder="Colombo Ballroom Wedding" required />
+        </div>
+        <div class="field">
+          <label for="galCategory">Category</label>
+          <select id="galCategory" class="select-ctrl">
+            <option value="Wedding">Wedding</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Gala">Gala</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="galFile">Select Photo from Device</label>
+          <input type="file" id="galFile" class="input-ctrl" accept="image/*" required />
+          <div class="preview-box" id="galPreviewBox">
+            <img id="galPreviewImg" class="preview-thumb" alt="Gallery preview" />
+            <span class="muted" id="galFileName"></span>
+          </div>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-gold">Upload to Gallery</button>
+          <div id="galMsg" class="status-note"></div>
+        </div>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Preview</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminGalleryBody">
+          <tr><td colspan="4" class="muted">No gallery photos yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Dashboard Posts -->
+    <section class="panel hidden" id="tab-posts">
+      <div class="panel-head">
+        <h2>User Dashboard Posts &amp; Offers (File Upload)</h2>
+      </div>
+      <form id="postForm" class="form-grid">
+        <div class="field">
+          <label for="postTitle">Post Headline</label>
+          <input type="text" id="postTitle" class="input-ctrl" placeholder="2027 Bridal Showcase Offer" required />
+        </div>
+        <div class="field">
+          <label for="postTag">Tag</label>
+          <select id="postTag" class="select-ctrl">
+            <option value="Offer">Offer</option>
+            <option value="Inspiration">Inspiration</option>
+            <option value="Update">Update</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="postSummary">Short Description</label>
+          <textarea id="postSummary" class="textarea-ctrl" rows="3" placeholder="Share event highlights or seasonal packages..." required></textarea>
+        </div>
+        <div class="field full">
+          <label for="postFile">Select Post Image from Device</label>
+          <input type="file" id="postFile" class="input-ctrl" accept="image/*" required />
+          <div class="preview-box" id="postPreviewBox">
+            <img id="postPreviewImg" class="preview-thumb" alt="Post preview" />
+            <span class="muted" id="postFileName"></span>
+          </div>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-gold">Publish Post</button>
+          <div id="postMsg" class="status-note"></div>
+        </div>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Headline &amp; Summary</th>
+            <th>Tag</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminPostsBody">
+          <tr><td colspan="4" class="muted">No posts published yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Reviews & Ratings -->
+    <section class="panel hidden" id="tab-reviews">
+      <div class="panel-head">
+        <h2>Client Reviews &amp; Ratings (Real-Time)</h2>
+        <div class="toolbar">
+          <input type="search" id="reviewSearch" class="input-ctrl" placeholder="Search client, event, comment..." />
+          <select id="reviewRatingFilter" class="select-ctrl">
+            <option value="all">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Rating</th>
+            <th>Event / Package</th>
+            <th>Review</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminReviewsBody">
+          <tr><td colspan="6" class="muted">Loading reviews...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal-backdrop" id="editUserModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Edit User Profile</h3>
+      <form id="editUserForm">
+        <input type="hidden" id="editUserUid" />
+        <div class="field">
+          <label for="editFullName">Full Name</label>
+          <input type="text" id="editFullName" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="editPhone">Phone Number</label>
+          <input type="text" id="editPhone" class="input-ctrl" />
+        </div>
+        <div class="field">
+          <label for="editRole">Role</label>
+          <select id="editRole" class="select-ctrl">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelEditUser" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-gold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Package Modal -->
+  <div class="modal-backdrop" id="editPkgModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Edit Package</h3>
+      <form id="editPkgForm">
+        <input type="hidden" id="editPkgId" />
+        <div class="field">
+          <label for="editPkgName">Name</label>
+          <input type="text" id="editPkgName" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="editPkgPrice">Price (LKR)</label>
+          <input type="number" id="editPkgPrice" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="editPkgGuests">Guest Limit</label>
+          <input type="number" id="editPkgGuests" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="editPkgFeatures">Features (comma separated)</label>
+          <input type="text" id="editPkgFeatures" class="input-ctrl" />
+        </div>
+        <div class="field">
+          <label for="editPkgFile">Replace Poster Image (optional)</label>
+          <input type="file" id="editPkgFile" class="input-ctrl" accept="image/*" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelEditPkg" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-gold">Update Package</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script type="module">
@@ -74,81 +643,509 @@
     import { protectPage, logoutUser } from "./js/auth.js";
     import {
       collection,
+      addDoc,
       onSnapshot,
       doc,
       updateDoc,
-      deleteDoc
+      deleteDoc,
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
+    const esc = (v = "") =>
+      String(v).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    const formatDate = (ts) => {
+      if (!ts?.seconds) return "-";
+      return new Date(ts.seconds * 1000).toLocaleDateString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric"
+      });
+    };
+
+    const renderStars = (rating = 0) => {
+      const n = Math.max(0, Math.min(5, Number(rating) || 0));
+      return `${"★".repeat(n)}${"☆".repeat(5 - n)} <span class="muted">(${n}/5)</span>`;
+    };
+
     document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["bookings", "users", "packages", "gallery", "posts", "reviews"].forEach((name) => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== target);
+        });
+      });
+    });
+
+    // File preview helper
+    function bindPreview(fileId, boxId, imgId, labelId) {
+      const input = document.getElementById(fileId);
+      const box = document.getElementById(boxId);
+      const img = document.getElementById(imgId);
+      const label = document.getElementById(labelId);
+      input.addEventListener("change", () => {
+        const f = input.files?.[0];
+        if (!f) { box.classList.remove("show"); return; }
+        img.src = URL.createObjectURL(f);
+        label.textContent = `${f.name} (${Math.round(f.size / 1024)} KB)`;
+        box.classList.add("show");
+      });
+    }
+    bindPreview("pkgFile", "pkgPreviewBox", "pkgPreviewImg", "pkgFileName");
+    bindPreview("galFile", "galPreviewBox", "galPreviewImg", "galFileName");
+    bindPreview("postFile", "postPreviewBox", "postPreviewImg", "postFileName");
+
+    function fileToCompressedDataUrl(file, maxWidth = 1080, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let allBookings = [];
+    let allUsers = [];
+    let allPackages = [];
+    let allGallery = [];
+    let allPosts = [];
+    let allReviews = [];
+
+    const updateMediaCount = () => {
+      document.getElementById("cntMedia").textContent = allGallery.length + allPosts.length;
+    };
+
+    const renderBookings = () => {
+      const tbody = document.getElementById("adminBookingsBody");
+      const q = document.getElementById("bookingSearch").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("bookingStatusFilter").value;
+      const filtered = allBookings.filter((b) => {
+        const st = (b.status || "pending").toLowerCase();
+        if (statusFilter !== "all" && st !== statusFilter) return false;
+        if (!q) return true;
+        return `${b.clientName || ""} ${b.clientEmail || ""} ${b.eventTitle || ""} ${b.location || ""}`.toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">No matching event bookings.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((b) => {
+        const st = (b.status || "pending").toLowerCase();
+        return `
+          <tr>
+            <td><strong>${esc(b.clientName || "Client")}</strong><br/><span class="muted">${esc(b.clientEmail || "")}</span><br/><span class="muted">${esc(b.clientPhone || "")}</span></td>
+            <td><strong>${esc(b.eventTitle)}</strong><br/><span class="muted">Tier: ${esc(b.packageTier)}</span>${b.notes ? `<br/><span class="muted">Note: ${esc(b.notes)}</span>` : ""}</td>
+            <td>${esc(b.eventDate)}<br/><span class="muted">${esc(b.guestCount)} guests</span></td>
+            <td>${esc(b.location)}</td>
+            <td><span class="badge-status status-${esc(st)}">${esc(st)}</span></td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-approve" data-action="approve" data-id="${esc(b.id)}">Approve</button>
+                <button type="button" class="btn-reject" data-action="reject" data-id="${esc(b.id)}">Reject</button>
+                <button type="button" class="btn-del" data-action="delete" data-id="${esc(b.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    const renderUsers = () => {
+      const tbody = document.getElementById("adminUsersBody");
+      const q = document.getElementById("userSearch").value.trim().toLowerCase();
+      const roleFilter = document.getElementById("userRoleFilter").value;
+      const filtered = allUsers.filter((u) => {
+        const role = (u.role || "user").toLowerCase();
+        if (roleFilter !== "all" && role !== roleFilter) return false;
+        if (!q) return true;
+        return `${u.fullName || ""} ${u.email || ""} ${u.phone || ""} ${u.uid || u.id}`.toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">No matching users found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((u) => {
+        const uid = u.uid || u.id;
+        const role = (u.role || "user").toLowerCase();
+        return `
+          <tr>
+            <td><strong>${esc(u.fullName || "Unnamed User")}</strong></td>
+            <td>${esc(u.email || "")}<br/><span class="muted">${esc(u.phone || "No phone")}</span></td>
+            <td><span class="badge-role role-${esc(role)}">${esc(role)}</span></td>
+            <td class="muted">${esc(uid)}</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-edit" data-user-action="edit" data-uid="${esc(uid)}">Edit</button>
+                <button type="button" class="btn-del" data-user-action="delete" data-uid="${esc(uid)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    const renderPackages = () => {
+      const tbody = document.getElementById("adminPackagesBody");
+      if (!allPackages.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="muted">No packages added yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allPackages.map((p) => {
+        const visible = p.isVisible !== false;
+        const feats = Array.isArray(p.features) ? p.features.join(", ") : (p.features || "");
+        const poster = p.imageUrl
+          ? `<img src="${esc(p.imageUrl)}" class="preview-thumb" alt="${esc(p.name)}" />`
+          : `<span class="muted">No poster</span>`;
+        return `
+          <tr>
+            <td>${poster}</td>
+            <td><strong>${esc(p.name)}</strong></td>
+            <td>LKR ${Number(p.price || 0).toLocaleString()}</td>
+            <td>${esc(p.guestLimit || 0)}</td>
+            <td class="muted">${esc(feats)}</td>
+            <td><span class="badge-status ${visible ? "role-visible" : "role-hidden"}">${visible ? "Visible" : "Hidden"}</span></td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-edit" data-pkg-action="edit" data-id="${esc(p.id)}">Edit</button>
+                <button type="button" class="btn-outline" data-pkg-action="toggle" data-id="${esc(p.id)}" data-visible="${visible}">${visible ? "Hide" : "Show"}</button>
+                <button type="button" class="btn-del" data-pkg-action="delete" data-id="${esc(p.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    const renderGallery = () => {
+      const tbody = document.getElementById("adminGalleryBody");
+      if (!allGallery.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="muted">No gallery photos yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allGallery.map((g) => `
+        <tr>
+          <td><img src="${esc(g.imageUrl)}" class="preview-thumb" alt="${esc(g.title)}" /></td>
+          <td><strong>${esc(g.title)}</strong></td>
+          <td><span class="badge-role role-admin">${esc(g.category || "Wedding")}</span></td>
+          <td><button type="button" class="btn-del" data-gal-delete="${esc(g.id)}">Delete</button></td>
+        </tr>
+      `).join("");
+    };
+
+    const renderPosts = () => {
+      const tbody = document.getElementById("adminPostsBody");
+      if (!allPosts.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="muted">No posts published yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allPosts.map((p) => `
+        <tr>
+          <td><img src="${esc(p.imageUrl)}" class="preview-thumb" alt="${esc(p.title)}" /></td>
+          <td><strong>${esc(p.title)}</strong><br/><span class="muted">${esc(p.summary || "")}</span></td>
+          <td><span class="badge-role role-user">${esc(p.tag || "Update")}</span></td>
+          <td><button type="button" class="btn-del" data-post-delete="${esc(p.id)}">Delete</button></td>
+        </tr>
+      `).join("");
+    };
+
+    const renderReviews = () => {
+      const tbody = document.getElementById("adminReviewsBody");
+      const q = document.getElementById("reviewSearch").value.trim().toLowerCase();
+      const ratingFilter = document.getElementById("reviewRatingFilter").value;
+
+      const filtered = allReviews.filter((r) => {
+        const rating = Number(r.rating || 0);
+        if (ratingFilter !== "all" && rating !== Number(ratingFilter)) return false;
+        if (!q) return true;
+        return `${r.clientName || ""} ${r.clientEmail || ""} ${r.eventTitle || ""} ${r.packageTier || ""} ${r.comment || r.review || ""}`
+          .toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">No reviews found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r) => `
+        <tr>
+          <td>
+            <strong>${esc(r.clientName || "Client")}</strong><br/>
+            <span class="muted">${esc(r.clientEmail || "")}</span>
+          </td>
+          <td><span class="stars">${renderStars(r.rating)}</span></td>
+          <td>
+            <strong>${esc(r.eventTitle || "Event")}</strong><br/>
+            <span class="muted">${esc(r.packageTier || "")}</span>
+          </td>
+          <td>${esc(r.comment || r.review || "")}</td>
+          <td class="muted">${esc(formatDate(r.createdAt))}</td>
+          <td>
+            <button type="button" class="btn-del" data-review-delete="${esc(r.id)}">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    };
+
+    document.getElementById("bookingSearch").addEventListener("input", renderBookings);
+    document.getElementById("bookingStatusFilter").addEventListener("change", renderBookings);
+    document.getElementById("userSearch").addEventListener("input", renderUsers);
+    document.getElementById("userRoleFilter").addEventListener("change", renderUsers);
+    document.getElementById("reviewSearch").addEventListener("input", renderReviews);
+    document.getElementById("reviewRatingFilter").addEventListener("change", renderReviews);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["Client Name", "Email", "Phone", "Event", "Package", "Date", "Guests", "Location", "Status"];
+      const rows = allBookings.map((b) => [
+        b.clientName || "", b.clientEmail || "", b.clientPhone || "",
+        b.eventTitle || "", b.packageTier || "", b.eventDate || "",
+        b.guestCount || "", b.location || "", b.status || "pending"
+      ]);
+      const csv = [headers, ...rows]
+        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "aurelia-bookings.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // User Edit Modal
+    const userModal = document.getElementById("editUserModal");
+    document.getElementById("cancelEditUser").addEventListener("click", () => userModal.classList.remove("open"));
+    userModal.addEventListener("click", (e) => { if (e.target === userModal) userModal.classList.remove("open"); });
+    document.getElementById("editUserForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uid = document.getElementById("editUserUid").value;
+      await updateDoc(doc(db, "users", uid), {
+        fullName: document.getElementById("editFullName").value.trim(),
+        phone: document.getElementById("editPhone").value.trim(),
+        role: document.getElementById("editRole").value
+      });
+      userModal.classList.remove("open");
+    });
+
+    // Package Edit Modal
+    const pkgModal = document.getElementById("editPkgModal");
+    document.getElementById("cancelEditPkg").addEventListener("click", () => pkgModal.classList.remove("open"));
+    pkgModal.addEventListener("click", (e) => { if (e.target === pkgModal) pkgModal.classList.remove("open"); });
+    document.getElementById("editPkgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editPkgId").value;
+      const features = document.getElementById("editPkgFeatures").value
+        .split(",").map((s) => s.trim()).filter(Boolean);
+      const file = document.getElementById("editPkgFile").files?.[0];
+      const payload = {
+        name: document.getElementById("editPkgName").value.trim(),
+        price: Number(document.getElementById("editPkgPrice").value || 0),
+        guestLimit: Number(document.getElementById("editPkgGuests").value || 0),
+        features
+      };
+      if (file) payload.imageUrl = await fileToCompressedDataUrl(file);
+      await updateDoc(doc(db, "packages", id), payload);
+      document.getElementById("editPkgFile").value = "";
+      pkgModal.classList.remove("open");
+    });
 
     protectPage("admin", (user, profile) => {
       document.getElementById("adminMeta").textContent =
         `Admin: ${profile.fullName || "Administrator"} (${user.email})`;
 
-      const tbody = document.getElementById("adminBookingsBody");
-
       onSnapshot(collection(db, "bookings"), (snapshot) => {
-        const list = [];
-        snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
-        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-
-        const pendingCount = list.filter(x => x.status === "pending").length;
-        const approvedCount = list.filter(x => x.status === "approved").length;
-        const rejectedCount = list.filter(x => x.status === "rejected").length;
-
-        document.getElementById("cntTotal").textContent = list.length;
-        document.getElementById("cntPending").textContent = pendingCount;
-        document.getElementById("cntApproved").textContent = approvedCount;
-        document.getElementById("cntRejected").textContent = rejectedCount;
-
-        if (list.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="muted">No event bookings found yet.</td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = list.map((b) => {
-          const st = (b.status || "pending").toLowerCase();
-          return `
-            <tr>
-              <td>
-                <strong>${b.clientName || "Client"}</strong><br/>
-                <span class="muted">${b.clientEmail || ""}</span><br/>
-                <span class="muted">${b.clientPhone || ""}</span>
-              </td>
-              <td>
-                <strong>${b.eventTitle}</strong><br/>
-                <span class="muted">Tier: ${b.packageTier}</span>
-                ${b.notes ? `<br/><span class="muted">Note: ${b.notes}</span>` : ""}
-              </td>
-              <td>
-                ${b.eventDate}<br/>
-                <span class="muted">${b.guestCount} guests</span>
-              </td>
-              <td>${b.location}</td>
-              <td><span class="badge-status status-${st}">${st}</span></td>
-              <td>
-                <div class="action-btns">
-                  <button type="button" class="btn-approve" data-action="approve" data-id="${b.id}">Approve</button>
-                  <button type="button" class="btn-reject" data-action="reject" data-id="${b.id}">Reject</button>
-                  <button type="button" class="btn-del" data-action="delete" data-id="${b.id}">Delete</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join("");
+        allBookings = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        document.getElementById("cntTotal").textContent = allBookings.length;
+        document.getElementById("cntPending").textContent = allBookings.filter((x) => x.status === "pending").length;
+        document.getElementById("cntApproved").textContent = allBookings.filter((x) => x.status === "approved").length;
+        renderBookings();
       });
 
-      tbody.addEventListener("click", async (e) => {
+      onSnapshot(collection(db, "users"), (snapshot) => {
+        allUsers = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("cntUsers").textContent = allUsers.length;
+        renderUsers();
+      });
+
+      onSnapshot(collection(db, "packages"), (snapshot) => {
+        allPackages = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+        document.getElementById("cntPackages").textContent = allPackages.length;
+        renderPackages();
+      });
+
+      onSnapshot(collection(db, "gallery"), (snapshot) => {
+        allGallery = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        updateMediaCount();
+        renderGallery();
+      });
+
+      onSnapshot(collection(db, "posts"), (snapshot) => {
+        allPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        updateMediaCount();
+        renderPosts();
+      });
+
+      onSnapshot(collection(db, "reviews"), (snapshot) => {
+        allReviews = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const avg = allReviews.length
+          ? (allReviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / allReviews.length).toFixed(1)
+          : "0.0";
+        document.getElementById("avgRating").textContent = `${avg} ★`;
+        renderReviews();
+      });
+
+      // Add Package (with optional poster image)
+      document.getElementById("packageForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("pkgMsg");
+        msg.textContent = "Saving package...";
+        const features = document.getElementById("pkgFeatures").value
+          .split(",").map((s) => s.trim()).filter(Boolean);
+        const file = document.getElementById("pkgFile").files?.[0];
+        const imageUrl = file ? await fileToCompressedDataUrl(file) : "";
+        await addDoc(collection(db, "packages"), {
+          name: document.getElementById("pkgName").value.trim(),
+          price: Number(document.getElementById("pkgPrice").value || 0),
+          guestLimit: Number(document.getElementById("pkgGuests").value || 0),
+          sortOrder: Number(document.getElementById("pkgOrder").value || 1),
+          features,
+          imageUrl,
+          isVisible: true,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("pkgPreviewBox").classList.remove("show");
+        msg.textContent = "Package added.";
+      });
+
+      // Upload Gallery Image
+      document.getElementById("galleryForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("galMsg");
+        const file = document.getElementById("galFile").files?.[0];
+        if (!file) return;
+        msg.textContent = "Processing image...";
+        const imageUrl = await fileToCompressedDataUrl(file);
+        await addDoc(collection(db, "gallery"), {
+          title: document.getElementById("galTitle").value.trim(),
+          category: document.getElementById("galCategory").value,
+          imageUrl,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("galPreviewBox").classList.remove("show");
+        msg.textContent = "Uploaded to gallery.";
+      });
+
+      // Publish Dashboard Post
+      document.getElementById("postForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("postMsg");
+        const file = document.getElementById("postFile").files?.[0];
+        if (!file) return;
+        msg.textContent = "Publishing post...";
+        const imageUrl = await fileToCompressedDataUrl(file);
+        await addDoc(collection(db, "posts"), {
+          title: document.getElementById("postTitle").value.trim(),
+          tag: document.getElementById("postTag").value,
+          summary: document.getElementById("postSummary").value.trim(),
+          imageUrl,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("postPreviewBox").classList.remove("show");
+        msg.textContent = "Post published to user dashboard.";
+      });
+
+      // Table actions
+      document.getElementById("adminBookingsBody").addEventListener("click", async (e) => {
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
-        const id = btn.dataset.id;
-        const action = btn.dataset.action;
+        const { id, action } = btn.dataset;
         const ref = doc(db, "bookings", id);
-
         if (action === "approve") await updateDoc(ref, { status: "approved" });
         if (action === "reject") await updateDoc(ref, { status: "rejected" });
-        if (action === "delete") await deleteDoc(ref);
+        if (action === "delete" && confirm("Delete this booking?")) await deleteDoc(ref);
+      });
+
+      document.getElementById("adminUsersBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-user-action]");
+        if (!btn) return;
+        const { uid, userAction } = btn.dataset;
+        if (userAction === "edit") {
+          const u = allUsers.find((x) => (x.uid || x.id) === uid);
+          if (!u) return;
+          document.getElementById("editUserUid").value = uid;
+          document.getElementById("editFullName").value = u.fullName || "";
+          document.getElementById("editPhone").value = u.phone || "";
+          document.getElementById("editRole").value = (u.role || "user").toLowerCase();
+          userModal.classList.add("open");
+        }
+        if (userAction === "delete") {
+          if (uid === user.uid) { alert("You cannot delete your own active admin profile."); return; }
+          if (confirm("Remove this user profile from Firestore?")) await deleteDoc(doc(db, "users", uid));
+        }
+      });
+
+      document.getElementById("adminPackagesBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-pkg-action]");
+        if (!btn) return;
+        const { id, pkgAction, visible } = btn.dataset;
+        if (pkgAction === "edit") {
+          const p = allPackages.find((x) => x.id === id);
+          if (!p) return;
+          document.getElementById("editPkgId").value = id;
+          document.getElementById("editPkgName").value = p.name || "";
+          document.getElementById("editPkgPrice").value = p.price || 0;
+          document.getElementById("editPkgGuests").value = p.guestLimit || 0;
+          document.getElementById("editPkgFeatures").value = Array.isArray(p.features) ? p.features.join(", ") : (p.features || "");
+          pkgModal.classList.add("open");
+        }
+        if (pkgAction === "toggle") {
+          await updateDoc(doc(db, "packages", id), { isVisible: visible !== "true" });
+        }
+        if (pkgAction === "delete" && confirm("Delete this package?")) {
+          await deleteDoc(doc(db, "packages", id));
+        }
+      });
+
+      document.getElementById("adminGalleryBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-gal-delete]");
+        if (!btn) return;
+        if (confirm("Delete this gallery photo?")) await deleteDoc(doc(db, "gallery", btn.dataset.galDelete));
+      });
+
+      document.getElementById("adminPostsBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-post-delete]");
+        if (!btn) return;
+        if (confirm("Delete this dashboard post?")) await deleteDoc(doc(db, "posts", btn.dataset.postDelete));
+      });
+
+      document.getElementById("adminReviewsBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-review-delete]");
+        if (!btn) return;
+        if (confirm("Delete this review?")) await deleteDoc(doc(db, "reviews", btn.dataset.reviewDelete));
       });
     });
   </script>
