@@ -95,90 +95,22 @@
       </div>
     </section>
 
-    <!-- Packages Section -->
+    <!-- Packages Section (Live from Firestore) -->
     <section class="section" id="packages">
       <div class="container">
         <div class="section__header">
           <p class="section__kicker">Curated Tiers</p>
           <h2>Event Packages</h2>
-          <p>Compare packages across Intimate, Classic, and Grand tiers.</p>
+          <p>Live packages managed directly by Aurelia Events.</p>
         </div>
 
-        <div class="package-grid">
-          <article class="card package-card">
-            <div class="package-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                alt="Intimate dinner table setup with warm ambient lighting"
-                loading="lazy"
-              />
-            </div>
-            <div class="package-card__body">
-              <h3>Intimate</h3>
-              <p class="package-card__price">From LKR 450,000</p>
-              <p class="package-card__desc">
-                Ideal for small gatherings, private celebrations, and boutique corporate sessions (up to 80 guests).
-              </p>
-              <ul>
-                <li>Dedicated event coordinator</li>
-                <li>Curated floral &amp; table styling</li>
-                <li>Timeline &amp; vendor schedule</li>
-              </ul>
-              <a href="register.html?package=Intimate" class="btn btn--outline btn--full" data-package="Intimate">Select Intimate</a>
-            </div>
-          </article>
-
-          <article class="card package-card package-card--featured">
-            <span class="badge">Most Popular</span>
-            <div class="package-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                alt="Classic wedding celebration decor and floral centerpiece"
-                loading="lazy"
-              />
-            </div>
-            <div class="package-card__body">
-              <h3>Classic</h3>
-              <p class="package-card__price">From LKR 950,000</p>
-              <p class="package-card__desc">
-                Balanced full-service planning for weddings, milestone parties, and conferences (up to 200 guests).
-              </p>
-              <ul>
-                <li>End-to-end planning &amp; vendor management</li>
-                <li>Custom lighting, stage &amp; decor design</li>
-                <li>On-site team on event day</li>
-              </ul>
-              <a href="register.html?package=Classic" class="btn btn--primary btn--full" data-package="Classic">Select Classic</a>
-            </div>
-          </article>
-
-          <article class="card package-card">
-            <div class="package-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                alt="Grand gala venue with architectural lighting and dining"
-                loading="lazy"
-              />
-            </div>
-            <div class="package-card__body">
-              <h3>Grand</h3>
-              <p class="package-card__price">From LKR 1,850,000</p>
-              <p class="package-card__desc">
-                Comprehensive luxury production for large weddings, galas, and multi-day corporate events (200+ guests).
-              </p>
-              <ul>
-                <li>Senior producer &amp; full production crew</li>
-                <li>Bespoke architecture, sound &amp; entertainment</li>
-                <li>Guest logistics &amp; concierge support</li>
-              </ul>
-              <a href="register.html?package=Grand" class="btn btn--outline btn--full" data-package="Grand">Select Grand</a>
-            </div>
-          </article>
+        <div class="package-grid" id="homePackagesGrid">
+          <p style="opacity:0.7;">Loading packages...</p>
         </div>
       </div>
     </section>
 
-    <!-- Past Events Gallery Section -->
+    <!-- Past Events Gallery Section (Live from Firestore) -->
     <section class="section section--soft" id="past-events">
       <div class="container">
         <div class="section__header">
@@ -187,42 +119,8 @@
           <p>Moments crafted across Sri Lanka’s most memorable settings.</p>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-card gallery-card--wide">
-            <img
-              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-              alt="Galle coastal celebration tablescape"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Galle Fort</span>
-              <strong>Sunset Courtyard Reception</strong>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-card">
-            <img
-              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-              alt="Floral ceremony arch and aisle"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Colombo</span>
-              <strong>Botanical Vows &amp; Soirée</strong>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-card">
-            <img
-              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-              alt="Executive summit and corporate gala"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Kandy Hills</span>
-              <strong>Executive Leadership Gala</strong>
-            </figcaption>
-          </figure>
+        <div class="gallery-grid" id="homeGalleryGrid">
+          <p style="opacity:0.7;">Loading gallery...</p>
         </div>
       </div>
     </section>
@@ -240,9 +138,7 @@
             <p class="estimator-banner__selection" id="selectedPackageNote"></p>
           </div>
           <div class="estimator-banner__actions">
-            <a href="login.html" class="btn btn--primary">
-              Book an Event
-            </a>
+            <a href="login.html" class="btn btn--primary">Book an Event</a>
             <a href="#top" class="btn btn--ghost-light">Back to Top</a>
           </div>
         </div>
@@ -275,10 +171,8 @@
 
       <div class="footer__col">
         <h3>Packages</h3>
-        <ul>
-          <li><a href="#packages">Intimate (Up to 80)</a></li>
-          <li><a href="#packages">Classic (Up to 200)</a></li>
-          <li><a href="#packages">Grand (200+ Guests)</a></li>
+        <ul id="footerPackagesList">
+          <li><a href="#packages">View All Packages</a></li>
         </ul>
       </div>
 
@@ -299,5 +193,92 @@
   </footer>
 
   <script type="module" src="js/main.js"></script>
+
+  <!-- Live Firestore Sync for Public Packages & Gallery (Reviews stay private to logged-in dashboard) -->
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import {
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const esc = (v = "") =>
+      String(v).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 1. Live Packages
+    const packagesGrid = document.getElementById("homePackagesGrid");
+    const footerPkgList = document.getElementById("footerPackagesList");
+
+    onSnapshot(collection(db, "packages"), (snapshot) => {
+      const pkgs = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((p) => p.isVisible !== false)
+        .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+
+      if (!pkgs.length) {
+        packagesGrid.innerHTML = `<p style="opacity:0.7;">Packages are being updated. Please check back soon.</p>`;
+        footerPkgList.innerHTML = `<li><a href="#packages">Coming Soon</a></li>`;
+        return;
+      }
+
+      packagesGrid.innerHTML = pkgs.map((p, idx) => {
+        const isFeatured = idx === 1;
+        const priceLabel = Number(p.price) > 0
+          ? `From LKR ${Number(p.price).toLocaleString()}`
+          : "Custom Quote";
+        const feats = Array.isArray(p.features) ? p.features : [];
+        const imgSrc = p.imageUrl || "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80";
+
+        return `
+          <article class="card package-card ${isFeatured ? "package-card--featured" : ""}">
+            ${isFeatured ? `<span class="badge">Most Popular</span>` : ""}
+            <div class="package-card__media">
+              <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy" />
+            </div>
+            <div class="package-card__body">
+              <h3>${esc(p.name)}</h3>
+              <p class="package-card__price">${esc(priceLabel)}</p>
+              <p class="package-card__desc">Tailored planning for up to ${esc(p.guestLimit || 0)} guests.</p>
+              <ul>
+                ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
+              </ul>
+              <a href="register.html?package=${encodeURIComponent(p.name)}" class="btn ${isFeatured ? "btn--primary" : "btn--outline"} btn--full" data-package="${esc(p.name)}">
+                Select ${esc(p.name)}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      footerPkgList.innerHTML = pkgs.map((p) =>
+        `<li><a href="#packages">${esc(p.name)} (Up to ${esc(p.guestLimit || 0)})</a></li>`
+      ).join("");
+    });
+
+    // 2. Live Gallery / Past Events
+    const galleryGrid = document.getElementById("homeGalleryGrid");
+    onSnapshot(collection(db, "gallery"), (snapshot) => {
+      const items = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+      if (!items.length) {
+        galleryGrid.innerHTML = `<p style="opacity:0.7;">Portfolio highlights are being updated. Please check back soon.</p>`;
+        return;
+      }
+
+      galleryGrid.innerHTML = items.map((g, idx) => `
+        <figure class="gallery-card ${idx === 0 ? "gallery-card--wide" : ""}">
+          <img src="${esc(g.imageUrl)}" alt="${esc(g.title)}" loading="lazy" />
+          <figcaption>
+            <span>${esc(g.category || "Event")}</span>
+            <strong>${esc(g.title)}</strong>
+          </figcaption>
+        </figure>
+      `).join("");
+    });
+  </script>
 </body>
 </html>

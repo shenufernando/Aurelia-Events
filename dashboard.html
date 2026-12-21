@@ -3,92 +3,600 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Dashboard | Aurelia Events</title>
+  <title>Client Dashboard | Aurelia Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
   <style>
-    body { background: #0c0c0e; color: #f5f5f7; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; margin: 0; padding: 2rem 1rem; }
-    .dash-wrap { max-width: 1050px; margin: 0 auto; }
-    .dash-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(212,175,55,0.25); padding-bottom: 1rem; }
-    .dash-header h1 { color: #d4af37; margin: 0; font-size: 1.75rem; }
-    .dash-meta { color: #a1a1aa; font-size: 0.9rem; margin-top: 0.25rem; }
-    .dash-nav { display: flex; gap: 0.75rem; align-items: center; }
-    .btn-gold { background: #d4af37; color: #0c0c0e; border: none; padding: 0.65rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
-    .btn-outline { background: transparent; color: #f5f5f7; border: 1px solid #3a3a44; padding: 0.65rem 1.1rem; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-    .panel { background: #16161a; border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; padding: 1.5rem; }
-    .panel h2 { color: #d4af37; margin-top: 0; font-size: 1.25rem; margin-bottom: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.85rem; color: #d4d4d8; margin-bottom: 0.35rem; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem; border-radius: 6px; border: 1px solid #2e2e36; background: #0c0c0e; color: #fff; box-sizing: border-box; font-family: inherit; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #d4af37; }
-    #bookingStatusMsg { margin-top: 0.75rem; font-size: 0.9rem; min-height: 1.2rem; }
-    .booking-item { background: #0c0c0e; border: 1px solid #27272f; border-radius: 8px; padding: 1rem; margin-bottom: 0.85rem; }
-    .booking-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
-    .badge-status { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-    .status-pending { background: rgba(250, 204, 21, 0.15); color: #facc15; }
-    .status-approved { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
-    .status-rejected { background: rgba(248, 113, 113, 0.15); color: #f87171; }
-    .muted { color: #a1a1aa; font-size: 0.85rem; }
+    :root {
+      --bg: #09090c;
+      --panel: rgba(16, 16, 22, 0.78);
+      --border: rgba(212, 175, 55, 0.28);
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --gold: #d4af37;
+      --gold-bright: #f0d274;
+      --text: #f5f5f7;
+      --muted: #b4b4be;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(135deg, rgba(9, 9, 13, 0.88) 0%, rgba(18, 15, 11, 0.78) 50%, rgba(9, 9, 13, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .dash-wrap { max-width: 1280px; margin: 0 auto; }
+
+    .dash-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      padding: 1.5rem 1.75rem;
+      border-radius: 20px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 0.9rem; }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), #a67f1a);
+      color: #0b0b0e;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .dash-header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0;
+      font-size: 2.05rem;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .header-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ebd073 0%, #d4af37 50%, #b58d20 100%);
+      color: #0b0b0e;
+      border: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 22px rgba(212, 175, 55, 0.26);
+      transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 28px rgba(212, 175, 55, 0.36);
+    }
+
+    .btn-edit {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .btn-del {
+      background: rgba(248, 113, 113, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .btn-del:hover { background: rgba(248, 113, 113, 0.24); }
+
+    .action-btns { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.85rem;
+      color: var(--gold-bright);
+      margin-top: 0.35rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .tabs-bar { display: flex; gap: 0.65rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+
+    .tab-btn {
+      background: rgba(18, 18, 24, 0.8);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      padding: 0.72rem 1.25rem;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: #fff; border-color: rgba(212, 175, 55, 0.45); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.1));
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      animation: fadeUp 0.35s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+    }
+
+    .hidden { display: none; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .lux-card {
+      background: rgba(12, 12, 16, 0.82);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .lux-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+    .lux-card-img { width: 100%; height: 195px; object-fit: cover; background: #18181f; }
+    .lux-card-body { padding: 1.2rem; display: flex; flex-direction: column; flex: 1; gap: 0.55rem; }
+    .lux-card-title { font-size: 1.15rem; font-weight: 700; margin: 0; color: #fff; }
+    .pkg-price { color: var(--gold-bright); font-size: 1.3rem; font-weight: 700; }
+
+    .feat-list {
+      margin: 0.25rem 0 0.7rem;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-tag { background: rgba(212, 175, 55, 0.2); color: var(--gold-bright); }
+    .status-pending { background: rgba(250, 204, 21, 0.16); color: #facc15; }
+    .status-approved { background: rgba(74, 222, 128, 0.16); color: #4ade80; }
+    .status-rejected { background: rgba(248, 113, 113, 0.16); color: #f87171; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 0.95rem;
+      background: rgba(10, 10, 14, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1.6rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field label { display: block; font-size: 0.8rem; font-weight: 500; color: #e4e4e7; margin-bottom: 0.4rem; }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: rgba(14, 14, 19, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 0.68rem 0.88rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .status-note { margin-top: 0.55rem; font-size: 0.87rem; color: var(--gold-bright); min-height: 1.1rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td {
+      text-align: left;
+      padding: 0.95rem 0.78rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.89rem;
+      vertical-align: top;
+    }
+    th { color: var(--gold-bright); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+    .review-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .stars { color: var(--gold-bright); letter-spacing: 0.08em; font-size: 0.95rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #14141a;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.65rem;
+    }
+    .modal-card h3 { margin: 0 0 1.1rem; color: var(--gold-bright); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.55rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.65rem; margin-top: 1.25rem; }
   </style>
 </head>
 <body>
   <div class="dash-wrap">
     <header class="dash-header">
-      <div>
-        <h1>Client Event Dashboard</h1>
-        <div class="dash-meta" id="userInfo">Loading profile...</div>
+      <div class="brand-row">
+        <div class="brand-mark">AE</div>
+        <div>
+          <div class="brand-kicker">Aurelia Events</div>
+          <h1 id="welcomeTitle">Welcome, Client</h1>
+          <div class="muted" id="clientMeta">Loading your profile...</div>
+        </div>
       </div>
-      <div class="dash-nav">
+      <div class="header-actions">
+        <button type="button" id="openProfileBtn" class="btn-outline">Edit Profile</button>
         <a href="index.html" class="btn-outline">Home</a>
         <button type="button" id="logoutBtn" class="btn-outline">Logout</button>
       </div>
     </header>
 
-    <div class="grid-2">
-      <!-- New Event Booking Form -->
-      <section class="panel">
-        <h2>Book an Event</h2>
-        <form id="bookingForm">
-          <div class="form-group">
-            <label for="eventTitle">Event Title</label>
-            <input type="text" id="eventTitle" required placeholder="e.g. Coastal Wedding Reception" />
-          </div>
-          <div class="form-group">
-            <label for="packageTier">Package Tier</label>
-            <select id="packageTier" required>
-              <option value="Intimate">Intimate (From LKR 450,000)</option>
-              <option value="Classic">Classic (From LKR 950,000)</option>
-              <option value="Grand">Grand (From LKR 1,850,000)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="eventDate">Preferred Event Date</label>
-            <input type="date" id="eventDate" required />
-          </div>
-          <div class="form-group">
-            <label for="guestCount">Estimated Guest Count</label>
-            <input type="number" id="guestCount" min="1" required placeholder="e.g. 120" />
-          </div>
-          <div class="form-group">
-            <label for="location">Location / Venue City</label>
-            <input type="text" id="location" required placeholder="e.g. Galle / Colombo" />
-          </div>
-          <div class="form-group">
-            <label for="notes">Special Notes</label>
-            <textarea id="notes" rows="3" placeholder="Floral style, lighting preferences, etc."></textarea>
-          </div>
-          <button type="submit" class="btn-gold" style="width:100%;">Submit Booking Request</button>
-          <div id="bookingStatusMsg"></div>
-        </form>
-      </section>
+    <div class="stats-row">
+      <div class="stat-box"><span class="muted">My Bookings</span><strong id="cntTotal">0</strong></div>
+      <div class="stat-box"><span class="muted">Pending Approval</span><strong id="cntPending">0</strong></div>
+      <div class="stat-box"><span class="muted">Approved Events</span><strong id="cntApproved">0</strong></div>
+      <div class="stat-box"><span class="muted">Next Event</span><strong id="nextCountdown">—</strong></div>
+    </div>
 
-      <!-- Real-Time User Bookings -->
-      <section class="panel">
-        <h2>My Bookings (Real-Time)</h2>
-        <div id="myBookingsList">
-          <p class="muted">Loading your bookings...</p>
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" data-tab="bookings">Book &amp; My Bookings</button>
+      <button type="button" class="tab-btn" data-tab="packages">Packages &amp; Pricing</button>
+      <button type="button" class="tab-btn" data-tab="feed">Inspiration &amp; Offers</button>
+      <button type="button" class="tab-btn" data-tab="reviews">Member Reviews</button>
+    </div>
+
+    <!-- 1. Bookings -->
+    <section class="panel" id="tab-bookings">
+      <div class="panel-head">
+        <h2>Request a New Event Booking</h2>
+      </div>
+      <form id="bookingForm" class="form-grid">
+        <div class="field">
+          <label for="eventTitle">Event Name</label>
+          <input type="text" id="eventTitle" class="input-ctrl" placeholder="e.g. Kasun &amp; Amaya Wedding" required />
         </div>
-      </section>
+        <div class="field">
+          <label for="packageTier">Package Tier (From Firestore)</label>
+          <select id="packageTier" class="select-ctrl" required>
+            <option value="" disabled selected>Loading packages...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="guestCount">Expected Guests</label>
+          <input type="number" id="guestCount" class="input-ctrl" min="1" placeholder="150" required />
+        </div>
+        <div class="field full">
+          <label for="location">Venue / Location</label>
+          <input type="text" id="location" class="input-ctrl" placeholder="e.g. Galle Face Hotel, Colombo" required />
+        </div>
+        <div class="field full">
+          <label for="notes">Special Requests / Notes</label>
+          <textarea id="notes" class="textarea-ctrl" rows="2" placeholder="Theme colors, floral preferences, timing..."></textarea>
+        </div>
+        <div class="field full">
+          <button type="submit" id="submitBookingBtn" class="btn-gold">Submit Booking Request</button>
+          <div id="bookingMsg" class="status-note"></div>
+        </div>
+      </form>
+
+      <div class="panel-head">
+        <h2>My Bookings (Real-Time)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Event &amp; Package</th>
+              <th>Date &amp; Guests</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="myBookingsBody">
+            <tr><td colspan="5" class="muted">Loading your bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Packages -->
+    <section class="panel hidden" id="tab-packages">
+      <div class="panel-head">
+        <h2>Curated Event Packages</h2>
+        <span class="muted">Synced live with Firestore <code>packages</code></span>
+      </div>
+      <div class="cards-grid" id="packagesGrid">
+        <p class="muted">Loading packages...</p>
+      </div>
+    </section>
+
+    <!-- 3. Inspiration Feed / Posts -->
+    <section class="panel hidden" id="tab-feed">
+      <div class="panel-head">
+        <h2>Inspiration, Highlights &amp; Offers</h2>
+        <select id="postTagFilter" class="select-ctrl" style="width:auto;">
+          <option value="all">All Posts</option>
+          <option value="Offer">Offers</option>
+          <option value="Inspiration">Inspiration</option>
+          <option value="Update">Updates</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="postsFeedGrid">
+        <p class="muted">Loading posts...</p>
+      </div>
+    </section>
+
+    <!-- 4. Member Reviews (Logged-in users only) -->
+    <section class="panel hidden" id="tab-reviews">
+      <div class="panel-head">
+        <h2>Client Reviews &amp; Ratings</h2>
+        <span class="muted">Visible exclusively to registered members</span>
+      </div>
+      <form id="reviewForm" class="form-grid">
+        <div class="field">
+          <label for="revEventTitle">Event / Package</label>
+          <input type="text" id="revEventTitle" class="input-ctrl" placeholder="e.g. Gold Royale Wedding" required />
+        </div>
+        <div class="field">
+          <label for="revRating">Rating</label>
+          <select id="revRating" class="select-ctrl" required>
+            <option value="5">★★★★★ (5/5) — Excellent</option>
+            <option value="4">★★★★☆ (4/5) — Very Good</option>
+            <option value="3">★★★☆☆ (3/5) — Good</option>
+            <option value="2">★★☆☆☆ (2/5) — Fair</option>
+            <option value="1">★☆☆☆☆ (1/5) — Poor</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="revComment">Your Experience</label>
+          <textarea id="revComment" class="textarea-ctrl" rows="3" placeholder="Share your thoughts about Aurelia Events..." required></textarea>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-gold">Post Review</button>
+          <div id="revMsg" class="status-note"></div>
+        </div>
+      </form>
+
+      <div id="communityReviewsList" style="display:grid; gap:0.95rem;">
+        <p class="muted">Loading member reviews...</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Update Profile</h3>
+      <form id="profileForm">
+        <div class="field" style="margin-bottom:0.9rem;">
+          <label for="profName">Full Name</label>
+          <input type="text" id="profName" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="profPhone">Phone Number</label>
+          <input type="text" id="profPhone" class="input-ctrl" placeholder="+94 77 123 4567" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelProfile" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-gold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Pending Booking Modal -->
+  <div class="modal-backdrop" id="editBookingModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Edit Pending Booking</h3>
+      <form id="editBookingForm">
+        <input type="hidden" id="editBookingId" />
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editEventTitle">Event Name</label>
+          <input type="text" id="editEventTitle" class="input-ctrl" required />
+        </div>
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editPackageTier">Package Tier</label>
+          <select id="editPackageTier" class="select-ctrl" required></select>
+        </div>
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editEventDate">Event Date</label>
+          <input type="date" id="editEventDate" class="input-ctrl" required />
+        </div>
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editGuestCount">Expected Guests</label>
+          <input type="number" id="editGuestCount" class="input-ctrl" min="1" required />
+        </div>
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editLocation">Venue / Location</label>
+          <input type="text" id="editLocation" class="input-ctrl" required />
+        </div>
+        <div class="field">
+          <label for="editNotes">Notes</label>
+          <textarea id="editNotes" class="textarea-ctrl" rows="2"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelEditBooking" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-gold">Update Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Own Review Modal -->
+  <div class="modal-backdrop" id="editReviewModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Edit Your Review</h3>
+      <form id="editReviewForm">
+        <input type="hidden" id="editReviewId" />
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editRevEventTitle">Event / Package</label>
+          <input type="text" id="editRevEventTitle" class="input-ctrl" required />
+        </div>
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="editRevRating">Rating</label>
+          <select id="editRevRating" class="select-ctrl" required>
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="editRevComment">Review</label>
+          <textarea id="editRevComment" class="textarea-ctrl" rows="3" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelEditReview" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-gold">Save Review</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -98,93 +606,354 @@
     import {
       collection,
       addDoc,
+      onSnapshot,
+      doc,
+      updateDoc,
+      deleteDoc,
       query,
       where,
-      onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-    // Pre-select package if passed via URL (?package=Classic)
-    const urlParams = new URLSearchParams(window.location.search);
-    const pkgParam = urlParams.get("package");
-    if (pkgParam) {
-      const tierSelect = document.getElementById("packageTier");
-      const match = Array.from(tierSelect.options).find(opt => opt.value.toLowerCase() === pkgParam.toLowerCase());
-      if (match) tierSelect.value = match.value;
-    }
+    const esc = (v = "") =>
+      String(v).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
     document.getElementById("logoutBtn").addEventListener("click", logoutUser);
 
+    const switchTab = (name) => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      ["bookings", "packages", "feed", "reviews"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+    };
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    let allPosts = [];
+    let myBookings = [];
+    let allReviews = [];
+    let currentProfile = {};
+
+    const renderPosts = () => {
+      const grid = document.getElementById("postsFeedGrid");
+      const filter = document.getElementById("postTagFilter").value;
+      const items = allPosts.filter((p) => filter === "all" || p.tag === filter);
+      if (!items.length) {
+        grid.innerHTML = `<p class="muted">No posts published in Firestore yet.</p>`;
+        return;
+      }
+      grid.innerHTML = items.map((p) => `
+        <article class="lux-card">
+          ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" class="lux-card-img" alt="${esc(p.title)}" />` : ""}
+          <div class="lux-card-body">
+            <span class="badge badge-tag">${esc(p.tag || "Update")}</span>
+            <h3 class="lux-card-title">${esc(p.title)}</h3>
+            <p class="muted" style="margin:0; line-height:1.55;">${esc(p.summary || "")}</p>
+          </div>
+        </article>
+      `).join("");
+    };
+    document.getElementById("postTagFilter").addEventListener("change", renderPosts);
+
+    const bindModal = (modalId, cancelId) => {
+      const modal = document.getElementById(modalId);
+      document.getElementById(cancelId).addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+      return modal;
+    };
+    const profileModal = bindModal("profileModal", "cancelProfile");
+    const editBookingModal = bindModal("editBookingModal", "cancelEditBooking");
+    const editReviewModal = bindModal("editReviewModal", "cancelEditReview");
+
+    document.getElementById("openProfileBtn").addEventListener("click", () => {
+      document.getElementById("profName").value = currentProfile.fullName || "";
+      document.getElementById("profPhone").value = currentProfile.phone || "";
+      profileModal.classList.add("open");
+    });
+
     protectPage("user", (user, profile) => {
-      document.getElementById("userInfo").textContent =
-        `Signed in as ${profile.fullName || "Client"} (${user.email}) • Role: ${profile.role}`;
+      currentProfile = { ...profile };
+      const updateHeader = () => {
+        document.getElementById("welcomeTitle").textContent = `Welcome, ${currentProfile.fullName || "Guest"}`;
+        document.getElementById("clientMeta").textContent =
+          `${user.email}${currentProfile.phone ? " • " + currentProfile.phone : ""}`;
+      };
+      updateHeader();
 
-      const bookingForm = document.getElementById("bookingForm");
-      const msgEl = document.getElementById("bookingStatusMsg");
-
-      bookingForm.addEventListener("submit", async (e) => {
+      // Profile Update -> Firestore users/{uid}
+      document.getElementById("profileForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        msgEl.textContent = "Submitting booking...";
-        msgEl.style.color = "#d4af37";
-
-        try {
-          await addDoc(collection(db, "bookings"), {
-            userId: user.uid,
-            clientName: profile.fullName || "Client",
-            clientEmail: user.email,
-            clientPhone: profile.phone || "",
-            eventTitle: document.getElementById("eventTitle").value.trim(),
-            packageTier: document.getElementById("packageTier").value,
-            eventDate: document.getElementById("eventDate").value,
-            guestCount: Number(document.getElementById("guestCount").value),
-            location: document.getElementById("location").value.trim(),
-            notes: document.getElementById("notes").value.trim(),
-            status: "pending",
-            createdAt: serverTimestamp()
-          });
-
-          bookingForm.reset();
-          msgEl.textContent = "Booking submitted! Status: Pending review.";
-          msgEl.style.color = "#4ade80";
-        } catch (err) {
-          msgEl.textContent = err.message;
-          msgEl.style.color = "#f87171";
-        }
+        const fullName = document.getElementById("profName").value.trim();
+        const phone = document.getElementById("profPhone").value.trim();
+        await updateDoc(doc(db, "users", user.uid), { fullName, phone });
+        currentProfile.fullName = fullName;
+        currentProfile.phone = phone;
+        updateHeader();
+        profileModal.classList.remove("open");
       });
 
-      // Real-time listener for current user's bookings
-      const listEl = document.getElementById("myBookingsList");
-      const q = query(collection(db, "bookings"), where("userId", "==", user.uid));
+      // 1. Live Packages from Firestore (NO hardcoded fallback)
+      onSnapshot(collection(db, "packages"), (snapshot) => {
+        const pkgs = snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((p) => p.isVisible !== false)
+          .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
 
-      onSnapshot(q, (snapshot) => {
-        if (snapshot.empty) {
-          listEl.innerHTML = `<p class="muted">No bookings yet. Submit your first event request on the left.</p>`;
+        const select = document.getElementById("packageTier");
+        const editSelect = document.getElementById("editPackageTier");
+        const submitBtn = document.getElementById("submitBookingBtn");
+        const grid = document.getElementById("packagesGrid");
+        const prevVal = select.value;
+
+        if (!pkgs.length) {
+          const emptyOpt = `<option value="" disabled selected>No packages in Firestore yet</option>`;
+          select.innerHTML = emptyOpt;
+          editSelect.innerHTML = emptyOpt;
+          submitBtn.disabled = true;
+          grid.innerHTML = `<p class="muted">No active packages found. Admin can add packages from the Admin Console.</p>`;
           return;
         }
 
-        const items = [];
-        snapshot.forEach((docSnap) => {
-          items.push({ id: docSnap.id, ...docSnap.data() });
+        submitBtn.disabled = false;
+        const optionsHtml = pkgs.map((p) => {
+          const priceLabel = Number(p.price) > 0 ? `LKR ${Number(p.price).toLocaleString()}` : "Custom Quote";
+          return `<option value="${esc(p.name)}">${esc(p.name)} — ${priceLabel}</option>`;
+        }).join("");
+
+        select.innerHTML = optionsHtml;
+        editSelect.innerHTML = optionsHtml;
+        if ([...select.options].some((o) => o.value === prevVal)) select.value = prevVal;
+
+        grid.innerHTML = pkgs.map((p) => {
+          const feats = Array.isArray(p.features) ? p.features : [];
+          const priceText = Number(p.price) > 0 ? `LKR ${Number(p.price).toLocaleString()}` : "Custom Quote";
+          return `
+            <article class="lux-card">
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" class="lux-card-img" alt="${esc(p.name)}" />` : ""}
+              <div class="lux-card-body">
+                <h3 class="lux-card-title">${esc(p.name)}</h3>
+                <div class="pkg-price">${priceText}</div>
+                <div class="muted">Up to ${esc(p.guestLimit || 0)} guests</div>
+                <ul class="feat-list">${feats.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+                <button type="button" class="btn-gold" data-pick-pkg="${esc(p.name)}">Book This Package</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      });
+
+      document.getElementById("packagesGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-pick-pkg]");
+        if (!btn) return;
+        document.getElementById("packageTier").value = btn.dataset.pickPkg;
+        switchTab("bookings");
+        document.getElementById("bookingForm").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // 2. Create Booking -> Firestore bookings
+      document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("bookingMsg");
+        const packageTier = document.getElementById("packageTier").value;
+        if (!packageTier) {
+          msg.textContent = "Please select a package from Firestore first.";
+          return;
+        }
+        msg.textContent = "Submitting your booking...";
+
+        await addDoc(collection(db, "bookings"), {
+          uid: user.uid,
+          clientName: currentProfile.fullName || user.email,
+          clientEmail: user.email,
+          clientPhone: currentProfile.phone || "",
+          eventTitle: document.getElementById("eventTitle").value.trim(),
+          packageTier,
+          eventDate: document.getElementById("eventDate").value,
+          guestCount: Number(document.getElementById("guestCount").value || 0),
+          location: document.getElementById("location").value.trim(),
+          notes: document.getElementById("notes").value.trim(),
+          status: "pending",
+          createdAt: serverTimestamp()
         });
 
-        items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        e.target.reset();
+        msg.textContent = "Booking request saved to Firestore.";
+      });
 
-        listEl.innerHTML = items.map((b) => {
+      // 3. Live My Bookings + Edit / Delete pending
+      const myQuery = query(collection(db, "bookings"), where("uid", "==", user.uid));
+      onSnapshot(myQuery, (snapshot) => {
+        myBookings = snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+        document.getElementById("cntTotal").textContent = myBookings.length;
+        document.getElementById("cntPending").textContent = myBookings.filter((x) => x.status === "pending").length;
+        document.getElementById("cntApproved").textContent = myBookings.filter((x) => x.status === "approved").length;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const upcoming = myBookings
+          .filter((b) => b.eventDate && b.status !== "rejected" && new Date(b.eventDate) >= today)
+          .sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate));
+
+        if (upcoming.length) {
+          const diffDays = Math.ceil((new Date(upcoming[0].eventDate) - today) / (1000 * 60 * 60 * 24));
+          document.getElementById("nextCountdown").textContent = diffDays === 0 ? "Today!" : `${diffDays} days`;
+        } else {
+          document.getElementById("nextCountdown").textContent = "—";
+        }
+
+        const tbody = document.getElementById("myBookingsBody");
+        if (!myBookings.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="muted">You haven't made any bookings yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = myBookings.map((b) => {
           const st = (b.status || "pending").toLowerCase();
           return `
-            <div class="booking-item">
-              <div class="booking-top">
-                <strong>${b.eventTitle}</strong>
-                <span class="badge-status status-${st}">${st}</span>
+            <tr>
+              <td><strong>${esc(b.eventTitle)}</strong><br/><span class="muted">Tier: ${esc(b.packageTier)}</span></td>
+              <td>${esc(b.eventDate)}<br/><span class="muted">${esc(b.guestCount)} guests</span></td>
+              <td>${esc(b.location)}</td>
+              <td><span class="badge status-${esc(st)}">${esc(st)}</span></td>
+              <td>
+                ${st === "pending"
+                  ? `<div class="action-btns">
+                       <button type="button" class="btn-edit" data-edit-booking="${esc(b.id)}">Edit</button>
+                       <button type="button" class="btn-del" data-cancel-id="${esc(b.id)}">Delete</button>
+                     </div>`
+                  : `<span class="muted">—</span>`}
+              </td>
+            </tr>
+          `;
+        }).join("");
+      });
+
+      document.getElementById("myBookingsBody").addEventListener("click", async (e) => {
+        const editBtn = e.target.closest("button[data-edit-booking]");
+        if (editBtn) {
+          const b = myBookings.find((x) => x.id === editBtn.dataset.editBooking);
+          if (!b) return;
+          document.getElementById("editBookingId").value = b.id;
+          document.getElementById("editEventTitle").value = b.eventTitle || "";
+          document.getElementById("editPackageTier").value = b.packageTier || "";
+          document.getElementById("editEventDate").value = b.eventDate || "";
+          document.getElementById("editGuestCount").value = b.guestCount || 1;
+          document.getElementById("editLocation").value = b.location || "";
+          document.getElementById("editNotes").value = b.notes || "";
+          editBookingModal.classList.add("open");
+          return;
+        }
+
+        const delBtn = e.target.closest("button[data-cancel-id]");
+        if (delBtn && confirm("Delete this pending booking request?")) {
+          await deleteDoc(doc(db, "bookings", delBtn.dataset.cancelId));
+        }
+      });
+
+      document.getElementById("editBookingForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editBookingId").value;
+        await updateDoc(doc(db, "bookings", id), {
+          eventTitle: document.getElementById("editEventTitle").value.trim(),
+          packageTier: document.getElementById("editPackageTier").value,
+          eventDate: document.getElementById("editEventDate").value,
+          guestCount: Number(document.getElementById("editGuestCount").value || 0),
+          location: document.getElementById("editLocation").value.trim(),
+          notes: document.getElementById("editNotes").value.trim()
+        });
+        editBookingModal.classList.remove("open");
+      });
+
+      // 4. Live Posts Feed from Firestore
+      onSnapshot(collection(db, "posts"), (snapshot) => {
+        allPosts = snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderPosts();
+      });
+
+      // 5. Reviews CRUD (Members-only feed; own reviews can be edited/deleted)
+      document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("revMsg");
+        msg.textContent = "Posting your review...";
+        await addDoc(collection(db, "reviews"), {
+          uid: user.uid,
+          clientName: currentProfile.fullName || user.email,
+          clientEmail: user.email,
+          eventTitle: document.getElementById("revEventTitle").value.trim(),
+          rating: Number(document.getElementById("revRating").value),
+          comment: document.getElementById("revComment").value.trim(),
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        msg.textContent = "Review saved to Firestore.";
+      });
+
+      onSnapshot(collection(db, "reviews"), (snapshot) => {
+        allReviews = snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const listEl = document.getElementById("communityReviewsList");
+        if (!allReviews.length) {
+          listEl.innerHTML = `<p class="muted">No member reviews yet. Be the first to share your experience!</p>`;
+          return;
+        }
+        listEl.innerHTML = allReviews.map((r) => {
+          const n = Math.max(0, Math.min(5, Number(r.rating) || 0));
+          const stars = "★".repeat(n) + "☆".repeat(5 - n);
+          const isOwner = r.uid === user.uid;
+          return `
+            <div class="review-card">
+              <div class="review-head">
+                <strong>${esc(r.clientName || "Member")}</strong>
+                <span class="stars">${stars} <span class="muted">(${n}/5)</span></span>
               </div>
-              <div class="muted">
-                Package: <strong>${b.packageTier}</strong> &bull; Date: ${b.eventDate} &bull; Guests: ${b.guestCount}
-              </div>
-              <div class="muted" style="margin-top:0.25rem;">Location: ${b.location}</div>
-              ${b.notes ? `<div class="muted" style="margin-top:0.35rem;">Notes: ${b.notes}</div>` : ""}
+              <div class="muted" style="font-size:0.82rem; margin:0.25rem 0 0.5rem;">${esc(r.eventTitle || "Event")}</div>
+              <p style="margin:0; font-size:0.92rem; line-height:1.5;">${esc(r.comment || "")}</p>
+              ${isOwner
+                ? `<div class="action-btns" style="margin-top:0.75rem;">
+                     <button type="button" class="btn-edit" data-edit-review="${esc(r.id)}">Edit</button>
+                     <button type="button" class="btn-del" data-del-review="${esc(r.id)}">Delete</button>
+                   </div>`
+                : ""}
             </div>
           `;
         }).join("");
+      });
+
+      document.getElementById("communityReviewsList").addEventListener("click", async (e) => {
+        const editBtn = e.target.closest("button[data-edit-review]");
+        if (editBtn) {
+          const r = allReviews.find((x) => x.id === editBtn.dataset.editReview);
+          if (!r || r.uid !== user.uid) return;
+          document.getElementById("editReviewId").value = r.id;
+          document.getElementById("editRevEventTitle").value = r.eventTitle || "";
+          document.getElementById("editRevRating").value = String(r.rating || 5);
+          document.getElementById("editRevComment").value = r.comment || "";
+          editReviewModal.classList.add("open");
+          return;
+        }
+
+        const delBtn = e.target.closest("button[data-del-review]");
+        if (delBtn && confirm("Delete your review?")) {
+          await deleteDoc(doc(db, "reviews", delBtn.dataset.delReview));
+        }
+      });
+
+      document.getElementById("editReviewForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editReviewId").value;
+        await updateDoc(doc(db, "reviews", id), {
+          eventTitle: document.getElementById("editRevEventTitle").value.trim(),
+          rating: Number(document.getElementById("editRevRating").value),
+          comment: document.getElementById("editRevComment").value.trim()
+        });
+        editReviewModal.classList.remove("open");
       });
     });
   </script>
